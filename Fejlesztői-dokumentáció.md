@@ -17,7 +17,7 @@ A hardver kiépítését "breadboard"-on kezdtük, de kapcsolás egyszerűsége 
 
 A panel:
 
-https://drive.google.com/open?id=1F-V7Hyjw-hE1RR0aU5DRXl6DYvzXM1ei
+![Panel](https://drive.google.com/file/d/1F-V7Hyjw-hE1RR0aU5DRXl6DYvzXM1ei/view?usp=sharing)
 
 
 A teszteléshez építettünk egy kis próbapályát. Gondot okozott, hogy ezek az infra kapuk adója nagylátószögű és hajlamosak zavarni egymást, mivel a kapuk relatív ( Pár cm ) kis távolságra helyezkedtek el egymástól. Szerencsére ezt sikerült izolálni.
