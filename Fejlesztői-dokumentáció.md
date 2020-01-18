@@ -13,13 +13,18 @@ Problémát jelentett a infrában lévő relé "prellezése", ami egy biztonság
 Mivel biztonságtechnikai eszközökről van szó, ezért ezek mindig NC (normal close) működnek. Hogy ne kelljen további elektronikát beépíteni, ezért ezt a problémát szoftver szinten kezeltük. A programban emiatt nem a jel felfutó élét, hanem a lefutó élet kellett figyelni.
 A bemenetek mellett, használunk egy GPIO kimenetet is a riasztások kezelésére. Ez a kimenet egy GSM átjelző modult aktivál, ha egy előre beálított értéknél nagyobb sebességet mér a program. (Gyorshajtás!)
 Kiépítésre került minden bemenetre egy ledes visszajelzés is, ami a tesztelés során nagyon nagy szolgálatot tett.
-A hardver kiépítését "breadboard"-on kezdtük, de kapcsolás egyszerűsége ellenére - mivel három bemeneti és egy kimenet áramkör is van - kénytelenek voltunk hamar áttérni egy saját próbapanelre, mert breadbordon folyamatos problémát okozott az áttekinthetetlenség és a kontakt hibák folyamatos megjelenése. 
+A hardver kiépítését "breadboard"-on kezdtük, de kapcsolás egyszerűsége ellenére - mivel három bemeneti és egy kimenet áramkör is van - kénytelenek voltunk hamar áttérni egy saját próbapanelre, mert breadboardon folyamatos problémát okozott az áttekinthetetlenség és a kontakt hibák folyamatos megjelenése. 
 
 A panel:
 
-![Panel](https://drive.google.com/file/d/1F-V7Hyjw-hE1RR0aU5DRXl6DYvzXM1ei/view?usp=sharing)
+![Panel](https://github.com/ferenchejja/traffipax/blob/master/panel.png)
 
 
-A teszteléshez építettünk egy kis próbapályát. Gondot okozott, hogy ezek az infra kapuk adója nagylátószögű és hajlamosak zavarni egymást, mivel a kapuk relatív ( Pár cm ) kis távolságra helyezkedtek el egymástól. Szerencsére ezt sikerült izolálni.
+A teszteléshez építettünk egy kis próbapályát. Gondot okozott, hogy ezek az infra kapuk adója nagylátószögű és hajlamosak zavarni egymást, mivel a kapuk itt relatív ( pár cm ) kis távolságra helyezkedtek el egymástól. Szerencsére ezt sikerült McGiver módszerrel izolálni (Az infra kapukra extra zsugorcsöveket kellett applikálni.)
+
+A próbapálya:
+
+![Próbapálya a tesztléshez](https://github.com/ferenchejja/traffipax/blob/master/pr%C3%B3bap%C3%A1lya.png)
+
  
 
