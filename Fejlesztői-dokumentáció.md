@@ -41,7 +41,7 @@ A tesztjármű:
 Bár a fenti dolgok apróságoknak tűnnek, de mégis olyan komoly mérési hibákat okoztak, ami miatt nem lehetett eldönteni, hogy program hiba okozza a gondot, vagy valami más. Sokáig a programban kerestük a hibákat és csak azután tudtunk továbblépni, miután sikerült ezeket a problémákat kiküszöbölni. 
 
 
-## A szoftver:
+## 3. A szoftver:
 
 
 A megvalósítás ideális eszközének a Python programnyelv tűnt alkalmasnak leginkább.
