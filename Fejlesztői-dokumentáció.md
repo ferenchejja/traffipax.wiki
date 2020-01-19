@@ -61,5 +61,11 @@ Az pollozós módszer folyamatábrája:
 ![Poll flowchart](https://github.com/ferenchejja/traffipax/blob/master/code2flow_poll_25.png)
 
 
+1. Kapu ellenörzés:
+`
+        if (not GPIO.input(GPIOGATE_1) and gate_1_trg==0):
+            gate_1_trg=1
+            gate_1_timestamp=datetime.now()`
 
+Ha valamelyik kapunál van 
 
