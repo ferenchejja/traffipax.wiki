@@ -61,11 +61,38 @@ Az pollozós módszer folyamatábrája:
 ![Poll flowchart](https://github.com/ferenchejja/traffipax/blob/master/code2flow_poll_25.png)
 
 
-1. Kapu ellenörzés:
-`
+### 3.1 Kapu ellenörzés:
+
+
         if (not GPIO.input(GPIOGATE_1) and gate_1_trg==0):
             gate_1_trg=1
-            gate_1_timestamp=datetime.now()`
+            gate_1_timestamp=datetime.now()       
 
-Ha valamelyik kapunál van 
+Ha valamelyik kapunál van lefutó jel ( NC logika miatt) a bemeneten akkor megjegyzi az időpontot és beállít egy triggrer bitet, hogy a következő ciklusban, már ne változtassa meg az időt.
+Ezt mindhárom kapunál figyeli
+
+### 3.3 Szűrés 
+
+           if gate_1_trg==1 and  idokulonbseg(datetime.now(),gate_1_timestamp) >2:  
+           print("Reset Gate1")
+           gate_1_trg=0
+
+Ha 2 sec-ig nem történik semmi,akkor érvénytelen mérés lenullázza a triggert, hogy a későbbi méréseket lehetővé tegye!
+
+### 3.4 Kiértékelés
+
+Kiszámítja a időpontokból az időkülönbségeket, ebből pedig a sebességeket.
+
+### 3.5 Gyorshajtás
+Sebesség túllépés esetén a 21-es GPIO portot aktivizálja egy másodpercre. Erre a kimenetre van bekötve a gsm átjelző.
+
+Az interruptos módszer nagyon hasonló módon működik, csak ott a ciklusból kikerültek a bejövő jelek érzékelése. (Három különboző interrupt handler eljárásoba.)
+A ciklusban maradt a szűrés/kiértékelés/riasztás programrész.
+
+
+
+
+
+
+
 
