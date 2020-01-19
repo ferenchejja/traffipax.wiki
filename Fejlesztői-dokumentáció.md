@@ -58,7 +58,7 @@ Miután elkészült a pollozós verzió és sikerült egy hibák nélküli, stab
 
 Az pollozós módszer folyamatábrája:
 
-
+![Poll flowchart](https://github.com/ferenchejja/traffipax/blob/master/code2flow_poll_25.png)
 
 
 
