@@ -59,7 +59,7 @@ A központi egység  önálló tápellátással rendelkezik. Azt külön kell cs
 ***
 ### Hibakeresés, hibajavítás
 Amennyiben a berendezés nem szolgáltat semmilyen eredményt, ellenőrizni kell a tápfeszültség ellátást minden tartozél esetén.
-Amennyiben minden elem tápellátása biztosított és nem szolgáltat mérési eredményt, a következő ellenőrzéseket és elhárító cselekményeket ajánljuk végrehajtani.
+Amennyiben minden elem tápellátása biztosított és nem szolgáltat mérési eredményt, a következő ellenőrzéseket és elhárító cselekményeket ajánljuk végrehajtani.  
 -A központi egység lefagyása vagy rendellenes működése okozhatja, hogy nem kapunk eredményt. Ilyenkor a központi egység tápellátását megszakítjuk legalább 10 másodperc időtartamra. A tápellátás visszaállítása után 1-2 perccel a központi egység újra működőképes.  
 -Amennyiben értelmetlennek tűnő eredmények születnek, érdemes az infravörös jelkibocsátókat és érzékelőket páronként ellenőrizni, hogy megfelelő látószögben helyezkednek el egymáshoz képest és működtetésüket a csatlakozó egység megfelelő kontroll led kijelzője jelzi.
 
