@@ -56,4 +56,10 @@ Alapvetően a Pythonban kétféle módszerrel lehet a GPIO portokat kezelni. Egy
 A pollozós tűnt az egyszerűbbnek ezért azt választottuk. Arra gondoltunk, hogy a nemlineáris programfutás nagyban megnehezíti a hibakeresést. Mint utólag kiderült ez egy jogos félelem volt, mivel egyszerre zajlott a hardver és a szoftver fejlesztése, sokszor azt sem lehetett tudni, hogy a szoftver, vagy a hardver oldalon van a hiba.
 Miután elkészült a pollozós verzió és sikerült egy hibák nélküli, stabilan futó, letesztelt kódot elkészíteni. Viszonylag könnyű volt megvalósítani az interruptos verziót. Ha ezzel a nehezebb feladattal kezdtük volna, akkor egyszerre sokkal több probléma jelentkezett volna, mint így, két lépésben megvalósítva a feladatot. Másrészről az interruptos módszer elegánsabb és csökkenti az adatolvasáskori adatvesztés lehetőségét. További fejlesztés esetén mindenképp ebben az irányban fogunk haladni.   
 
-``
+Az pollozós módszer folyamatábrája:
+
+
+
+
+
+
