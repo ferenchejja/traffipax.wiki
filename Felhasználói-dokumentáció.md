@@ -34,8 +34,13 @@ A kiválasztott helyszínen el kell helyezni mindkét oldalon 3-3 tartót olyan 
 A tartókat a leírás szerint érdemes a berendezést felülről védő tetőkkel ellátni. (lásd a műszaki leírás vonatkozó részét).  
 A berendezés további aktív elemeit a lehető legközelebb kell elhelyezni. A tartozékok összekötésére szolgáló vezetékek  elhelyezésénél a vezetékek esetleges sérüléseinek az elkerülését és a már említett közlekedésbiztonsági szempontokat kell figyelembe venni.  
 A készülék nem fix hosszú vezetékekkel kerül forgalomba. A helyszínen kell a vezetékeket a fentiek figyelembe vételével elkészíteni.  
+  
+A kapuk beállítása  
+ 
 A jelkibocsátók és jelérzékelők irányának beállítására különös gondot kell fordítani. Azoknak páronként egymás irányába kell mutatniuk, hogy biztonsággal erzékelje a vevő a folyamatosan érkező kibocsátott jelet és annak megszakadását is. Ezt kézzel vagy egy legalább 200x200 mm méretű tárggyal érdemes kipróbálni.  
 A többi tartozék elhelelyezésénél is figyelembe kell fenni a műszaki leírás vonatkozó részeit. (védelem eső, hó ellen).  
+A telepítés utáni teendők  
+    
 A végleges telepítés után a telepített kapuk távolságát meg kell adni a program számára a következő formátumban:  
   
    "gate_distance1_2=5 * 3.6  # Kapu tavolság 5 m  *3.6, hogy km/h-ban legyen a végeredmény"    
@@ -46,7 +51,7 @@ Alapértelmezett értékként az egyes kapuk között 5m távolság, a két szé
   
 Az opcionálisan beszerezhető GSM-modem használati leírása a modem tartozéka. Az értesítendő telefonszámokat egy mobiltelefonban elhelyezve kell a megfelelő módon a SIM-kártyán eltárolni, majd a SIM-kártyát a modembe helyezni. A tápfeszültség jelenlétében néhány másodperc elteltével üzemképessé válik a modem.  
   
-Vezetékek bekötése:  
+Vezetékek bekötése  
 
 A központi egység és a csatlakozó egység csatlakozási pontjai feliratozva vannak. A csatlakozó egységet kell csatlakoztatni az összes többi tartozékkal a megjelölt csatlakozási pontokon.  
 Jeladó 1,2,3  
@@ -60,7 +65,9 @@ A központi egység  önálló tápellátással rendelkezik. Azt külön kell cs
 ### Hibakeresés, hibajavítás
 Amennyiben a berendezés nem szolgáltat semmilyen eredményt, ellenőrizni kell a tápfeszültség ellátást minden tartozél esetén.
 Amennyiben minden elem tápellátása biztosított és nem szolgáltat mérési eredményt, a következő ellenőrzéseket és elhárító cselekményeket ajánljuk végrehajtani.  
+  
 -A központi egység lefagyása vagy rendellenes működése okozhatja, hogy nem kapunk eredményt. Ilyenkor a központi egység tápellátását megszakítjuk legalább 10 másodperc időtartamra. A tápellátás visszaállítása után 1-2 perccel a központi egység újra működőképes.  
+  
 -Amennyiben értelmetlennek tűnő eredmények születnek, érdemes az infravörös jelkibocsátókat és érzékelőket páronként ellenőrizni, hogy megfelelő látószögben helyezkednek el egymáshoz képest és működtetésüket a csatlakozó egység megfelelő kontroll led kijelzője jelzi.
 
 
