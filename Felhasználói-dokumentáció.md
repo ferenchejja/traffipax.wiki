@@ -5,7 +5,7 @@
 #### -Az eszköz telepítése és beüzemelése
 #### -Hibakeresés, hibajavítás
 ***
-### -Az eszköz műszaki leírása
+### Az eszköz műszaki leírása
 Az eszköz ipari felhasználási célú infravörös kapuk - kibocsátó és érzékelő pár - segítségével képes a kapuk között áthaladó tárgy, jármű sebességének az informatív jellegű megállapítására. Az eszköz jelen fejlesztési szintjén és ajánlott felhasználása alapján nem alkalmas hitelesített mérések végzésére. A mérési eredményekből semmilyen jogkövetkezmény nem vezethető le. Az eszköz nem képes az áthaladó járműveket, azok jellegétől függően 100%-os biztonsággal megmérni. Erre a célra eltérő érzékelési technológia és jelfeldolgozás szükséges.
 Az eszköz az előre beprogramozott sebbesség túllépését érzékelve egy GSM-Modem segítségével értesítheti az előre beprogramozott telefonszámo(ka)t. (opcionális tartozék)
 A központi kiértékelő (Raspberry PI) a tápfeszültség csatlakoztatása után 1-2 perccel üzemkész állapotba kerül és az előzőleg beprogramozott paraméterekkel működik. A pereméterek megváltoztatásához a Raspberry PI-ban futó programot módosítani kell. Ez történhet hálózaton kereszül (rj45 csatlakozó, Wlan) és valamely távoli asztal vagy egyéb kliens segítségével, vagy szükséges perifériák, mint képernyő, billentyűzet, egér csatlakoztatásával. A program módosítása csak gyakorlott felhasználók számára ajánlott.
