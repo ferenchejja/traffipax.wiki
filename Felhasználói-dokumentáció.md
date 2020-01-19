@@ -14,8 +14,11 @@ Az eszköz házon kívüli használatra alkalmas. A tartozékok por és cseppál
 
 ### Tartozékok:
 1 db központi kiértékelő egység (Raspberry Pi, tokozott)
+
 1 db csatlakozó egység az összes elem összekapcsolásához
+
 3 db kibocsátó egység
+
 3 db érzékelő egység
 6 db tartó
 1 db tápegység Raspberry PI-hoz, mikro USB
