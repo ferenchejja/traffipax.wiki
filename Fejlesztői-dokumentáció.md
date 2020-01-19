@@ -77,7 +77,7 @@ Ezt mindhárom kapunál figyeli
            print("Reset Gate1")
            gate_1_trg=0
 
-Ha 2 sec-ig nem történik semmi,akkor érvénytelen mérés lenullázza a triggert, hogy a későbbi méréseket lehetővé tegye!
+Ha 2 sec-ig nem történik semmi,akkor érvénytelen mérés. Lenullázza a triggert, hogy a későbbi méréseket lehetővé tegye!
 
 ### 3.4 Kiértékelés
 
@@ -86,6 +86,7 @@ Kiszámítja a időpontokból az időkülönbségeket, ebből pedig a sebessége
 ### 3.5 Gyorshajtás
 Sebesség túllépés esetén a 21-es GPIO portot aktivizálja egy másodpercre. Erre a kimenetre van bekötve a gsm átjelző.
 
+### 3.6 Interruptos megoldás
 Az interruptos módszer nagyon hasonló módon működik, csak ott a ciklusból kikerültek a bejövő jelek érzékelése. (Három különboző interrupt handler eljárásoba.)
 A ciklusban maradt a szűrés/kiértékelés/riasztás programrész.
 
