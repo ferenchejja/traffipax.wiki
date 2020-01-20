@@ -6,12 +6,12 @@ Sebességmérő eszköz megvalósítása infrakapuk segítségével Python progr
 
 ## 2. Hardver rész
 
-A mérést három darab infra kapu végzi, amelyek előre rögzített távolságban vannak egymástól, így az elhaladó gépjármű triggereli a infra bemeneteket. Az infrák sorrendjéből és időből a gépjármű sebessége a v=s/t képlettel számítható.
-Mivel nincs lehetőség kalibrált mérésekre, valamint nem rendelkeztünk referencia adatokkal, ezért fontos, hogy a rendszer minél több ponton önellenőrizni tudja saját magát és a hibás mérési adatokat kiszűrje.
-Ezért a minimális 2 infra kapu helyett 3 kapu került alkalmazásra, így egy mérés alatt három eredmény is születik ( mérés az 1-2, 1-3 és 2-3 kapu között), amelyeket összehasonlítva kiszűrhetők a hibák, valamint kiszámolható az egyes mérések és az átlagsebesség eltéréséből adódó hibák. A teszt mérések alapján elmondható, hogy a rendszer max 2%-os hibával működik, ami tekintve a felhasznált kommersz eszközöket, jónak mondható.
+A mérést három darab infra kapu végzi, amelyek előre rögzített távolságban vannak egymástól, így az elhaladó gépjármű triggereli a infra bemeneteket. Az infrák sorrendjéből és az időből a gépjármű sebessége a v=s/t képlettel egyszerűen számítható.
+Mivel nincs lehetőség kalibrált mérésekre, valamint nem rendelkeztünk referencia adatokkal, ezért fontos, hogy a rendszer minél több ponton ellenőrizni tudja saját magát és a hibás mérési adatokat kiszűrje.
+Ezért a minimális 2 infra kapu helyett 3 kapu került kialakításra, így egy mérés alatt három eredmény is születik ( mérés az 1-2, 1-3 és 2-3 kapu között), amelyeket összehasonlítva kiszűrhetők a hibák, valamint kiszámolható az egyes mérések és az átlagsebesség eltéréséből adódó hibák. A teszt mérések alapján elmondható, hogy a rendszer max 2%-os hibával működik, ami tekintve a felhasznált kommersz eszközöket, jónak mondható. A mérési hibáknak sok forrása lehet, de jellegük szerint egy fix és egy proporcionális részből adódnak össze. A teszt körülmények között csak alacsony sebességeket lehetett mérni, ezért feltételezzük, hogy nagyobb sebességeknél még a mérés pontossága magasabb is lehet a fix hibák arányának csökkenése miatt.
 Az rendszerben hagyományos kereskedelmi forgalomban kapható biztonságtechnikai infrakapuk kerültek felhasználásra. Gyakorlatilag bármely infrakapuval működöképes a rendszer, egyszerűsége és kedvező ára miatt a Gardengate Fotomouse típusú infrakapu került beépítésre.
 Problémát jelentett a infrában lévő relé "prellezése", ami egy biztonsági rendszerben nem jelent gondot, de itt a méréseknél hibás eredményeket adott, ugyanis egy mérési időpont helyett mindig több eredmény jött be a relé hibája miatt. Ezt a problémát sikerült kiküszöbölni, azzal, hogy nem a infrakapu relé kimenő jelét használjuk, hanem a bemenetét "párhuzamosítjuk". Ez a jel sajnos nincs kivezetve a infra kapun, ezért itt egy kis "reverse enginering"-re és némi forrasztgatásra volt szükség. Miután ezt megcsináltuk, a jelet egy reed relén (Raylex R2-1A12) keresztül vezetjük a RPI GPIO portjára. ( A reed relék előnye, hogy nem hajlamosak a "pergésre", viszont nem alkalmasak nagy áramok kapcsolására, de ez esetünkben nem okozott gondot.)
-Mivel biztonságtechnikai eszközökről van szó, ezért ezek mindig NC (normal close) működésüek. Hogy ne kelljen további elektronikát beépíteni, ezért ezt a problémát szoftver szinten kezeltük. A programban emiatt nem a jel felfutó élét, hanem a lefutó élet kellett figyelni.
+Mivel biztonságtechnikai eszközökről van szó, ezért ezek mindig NC (normal close) működésűek. Hogy ne kelljen további elektronikát beépíteni, ezért ezt a problémát szoftver szinten kezeltük. A programban emiatt nem a jel felfutó élét, hanem a lefutó élet kellett figyelni.
 A bemenetek mellett, használunk egy GPIO kimenetet is a riasztások kezelésére. Ez a kimenet egy GSM átjelző modult aktivál, ha egy előre beállított értéknél nagyobb sebességet mér a program. (Gyorshajtás!)
 
 A infra kapuk és a GPIO port illesztése viszonylag egyszerű kapcsolással megoldható:
@@ -53,8 +53,9 @@ Bár a fenti dolgok apróságoknak tűnnek, de mégis olyan komoly mérési hib�
 A megvalósítás ideális eszközének a Python programnyelv tűnt alkalmasnak leginkább.
 Az RPI-n alapból támogatja a GPIO portok kezelését. Eleve az volt az elképzelés, hogy semmiféle külső könyvtárat nem alkalmazunk, minden programot mi írunk meg és csak a Python szabványos könyvtárait használjuk. Ennek legfőbb oka az volt, hogy - bár - mások által megírt könyvárakkal könnyebb dolgunk lett volna és a végeredmény is szebb lett volna. ( A konzolon kimeneten futó alkalmazások nem nyújtanak túl nagy felhasználói élményt.) De így legalább elmondható, hogy 100%-ban csak a saját munkánkra támaszkodtunk.
 Alapvetően a Pythonban kétféle módszerrel lehet a GPIO portokat kezelni. Egyrészt a "pollozós" másrészt az "interrupt"-os módszerrel. 
+Kiváncsiak voltunk, hogy a két módszer mérési eredménye van-e lényeges különbség (nem volt), ezért mindkét módszert megvalósítottuk. 
 A pollozós tűnt az egyszerűbbnek ezért azt választottuk. Arra gondoltunk, hogy a nemlineáris programfutás nagyban megnehezíti a hibakeresést. Mint utólag kiderült ez egy jogos félelem volt, mivel egyszerre zajlott a hardver és a szoftver fejlesztése, sokszor azt sem lehetett tudni, hogy a szoftver, vagy a hardver oldalon van a hiba.
-Miután elkészült a pollozós verzió és sikerült egy hibák nélküli, stabilan futó, letesztelt kódot elkészíteni. Viszonylag könnyű volt megvalósítani az interruptos verziót. Ha ezzel a nehezebb feladattal kezdtük volna, akkor egyszerre sokkal több probléma jelentkezett volna, mint így, két lépésben megvalósítva a feladatot. Másrészről az interruptos módszer elegánsabb és csökkenti az adatolvasáskori adatvesztés lehetőségét. További fejlesztés esetén mindenképp ebben az irányban fogunk haladni.   
+Miután elkészült a pollozós verzió és sikerült egy hibák nélküli, stabilan futó, letesztelt kódot elkészíteni. Viszonylag könnyű volt megvalósítani az interruptos verziót. Ha ezzel a nehezebb feladattal kezdtük volna, akkor egyszerre sokkal több probléma jelentkezett volna, mint így, két lépésben megvalósítva a feladatot. Másrészről az interruptos módszer elegánsabb és csökkenti az adat olvasáskori adatvesztés lehetőségét. További fejlesztés esetén mindenképp ebben az irányban fogunk haladni.   
 
 Az pollozós módszer folyamatábrája:
 
@@ -87,9 +88,15 @@ Kiszámítja a időpontokból az időkülönbségeket, ebből pedig a sebessége
 Sebesség túllépés esetén a 21-es GPIO portot aktivizálja egy másodpercre. Erre a kimenetre van bekötve a gsm átjelző.
 
 ### 3.6 Interruptos megoldás
-Az interruptos módszer nagyon hasonló módon működik, csak ott a ciklusból kikerültek a bejövő jelek érzékelése. (Három különboző interrupt handler eljárásoba.)
+Az interruptos módszer nagyon hasonló módon működik, csak ott a ciklusból kikerültek a bejövő jelek érzékelése. (Három interrupt kezelő eljárásokba.)
 A ciklusban maradt a szűrés/kiértékelés/riasztás programrész.
 
+## 4. Konklúzió, tapasztalatok
+
+Úgy érezzük, hogy a feladat megoldása során sikerült az tantárgyban tanultakat - részben -  gyakorlatban is hasznosítani.
+A fejlesztés további iránya a gyűjtött adatok tárolása és kiértékelése valamint rendszám felismerő rendszer illesztése lehet. 
+További érdekes feladat lehet a "rendszer" valós forgalomban való kipróbálása és az eddig rejtve maradó,de akkor jelentkező problémák megoldása.
+ 
 
 
 
