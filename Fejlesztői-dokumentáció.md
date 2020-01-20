@@ -88,7 +88,7 @@ Kiszámítja a időpontokból az időkülönbségeket, ebből pedig a sebessége
 Sebesség túllépés esetén a 21-es GPIO portot aktivizálja egy másodpercre. Erre a kimenetre van bekötve a gsm átjelző.
 
 ### 3.6 Interruptos megoldás
-Az interruptos módszer nagyon hasonló módon működik, csak ott a ciklusból kikerültek a bejövő jelek érzékelése. (Három interrupt kezelő eljárásokba.)
+Az interruptos módszer nagyon hasonló módon működik, csak ott a ciklusból kikerültek a bejövő jelek érzékelése. (Három interrupt kezelő eljárásba.)
 A ciklusban maradt a szűrés/kiértékelés/riasztás programrész.
 
 ## 4. Konklúzió, tapasztalatok
